@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-terminal-controller"
+version = "0.1.0"
+description = "Restricted asynchronous POSIX terminal sessions over MCP stdio"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["mcp==2.3.0", "jsonschema>=4.23,<5"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "pytest-asyncio>=1,<2", "pytest-cov>=6,<8", "ruff>=0.12,<1", "build>=1,<2"]
+
+[project.scripts]
+mcp-terminal-controller = "mcp_terminal.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_terminal"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["e2e: real MCP stdio subprocess tests", "integration: real managed subprocess tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+ignore = ["E501"]
