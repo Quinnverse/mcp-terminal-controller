@@ -1,5 +1,7 @@
 # MCP Terminal Controller
 
+作者：Quinnverse · <https://quinnverse.tech>
+
 **MCP Terminal Controller** 是一个通过 **MCP stdio** 提供受限、异步 **POSIX** 进程会话的本地服务器。它使用官方 **MCP SDK 2.3.0**，要求 **Python >= 3.11**。客户端只能调用配置所有者（Owner）预先批准的 `command_id`；不能提交 `argv`、shell 命令、重定向或命令替换。
 
 > 这是本地进程控制器，不是沙箱，不提供远程访问、Web/云端 UI，也不能在服务重启后恢复会话。
